@@ -123,22 +123,64 @@ def shortest_distance(graph, v1, v2):
       int: the length of the shortest path, or None 
     """
     visite={i:None for i in graph}
-    #visite[v1]=0
-    queue={0:v1}
-    while queue!={}:
+    a_visiter={i for i in graph}
+    queue={i:float(inf) for i in graph}    
+    while a_visiter!={}:
         poidsMin=min(list(queue.keys()))
-        visite[queue[poidsMin]]=poidsMin
-        current=queue[poidsMin]
-        del queue[poidsMin]
+        visite[queue[poidsMin][-1]]=poidsMin
+        check[queue[poidsMin][-1]]=1
+        current=queue[poidsMin][-1]
+        queue[poidsMin].pop()
+        if len(queue[poidsMin])==0:
+            del queue[poidsMin]
         sommets=graph[current].keys()
         for i in sommets:
             if visite[i]==None:
-                queue[visite[current]+graph[current][i]]=i
+                poids=visite[current]+graph[current][i]
+                if not poids in queue:
+                    queue[poids]=[]
+                queue[poids].append(i)
+                 
     return visite
 
-# doit renvoyer True
 
-print(shortest_distance(G,'a','f'))
+def shortest_distance(graph, v1, v2):
+    """
+    this function computes the length of the shortest path
+    in graph between v1 and v2
+    
+    Parameters:
+      graph: a graph described as a dictionary of dictionaries
+      v1: the source vertex
+      v2: the destination vertex
+    Returns:
+      int: the length of the shortest path, or None 
+    """
+    def key_min(graphe):
+        ifxmin=None
+        MIN=float("inf")
+        for i in graphe:
+            if MIN>graphe[i]:
+                MIN=graphe[i]
+                ifxmin=i
+        return ifxmin,MIN
+    visite={i:None for i in graph}
+    queue={i:float("inf") for i in graph}    
+    queue[v1]=0
+    while queue!={} and set(queue.values())!={float("inf")}:
+        current,poidsMin=key_min(queue)
+        visite[current]=poidsMin
+        del queue[current]
+        for i in graph[current].keys():
+            if visite[i]==None:
+                poids=visite[current]+graph[current][i]
+                if poids<=queue[i]:
+                    queue[i]=poids
+    return visite[v2]
 
-shortest_distance(G, 'a', 'f') == 23
+assert shortest_distance(G, 'a', 'f') == 23
+assert shortest_distance(G, 'a', 'e') == 20
+assert shortest_distance(G, 'c', 'b') is None
+
+
 
