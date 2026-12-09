@@ -177,9 +177,6 @@ assert shortest_distance(GD4, "1x1", "4x4") == 8
 
 # %% Exercice 5: Shortest path
 
-
-
-
 def shortest_path(graph, v1, v2):
     """
     same as shortest_distance but returns a tuple
@@ -205,9 +202,68 @@ def shortest_path(graph, v1, v2):
                 poids=visite[current][0]+graph[current][i]
                 if not i in queue or poids<=queue[i][0]: # Python est génial donc on peut vérifier que la première (vérifier la deuxième ferait une erreur)
                     queue[i]=(poids,visite[current][1]+(current,))
+    visite[v2]=(visite[v2][0],visite[v2][1]+(v2,))
+    if visite[v2][0]==None:
+        return None #On est obligé sinon les tests passent pas
     return visite[v2]
 
-print(shortest_path(G, 'a', 'a'))
 
 
-# %%
+# %% Création du graphe de game of throne
+
+import requests
+
+thrones_url = "https://raw.githubusercontent.com/pupimvictor/NetworkOfThrones/master/stormofswords.csv"
+
+
+def to_graph(url):
+    get_request = requests.get(url)
+    text_data = get_request.text
+    i=0
+    while text_data[i:i+1]!="\n":
+        i+=1
+    with open("data/thrones.csv",mode="w",encoding="utf-8") as f:
+        f.write(text_data[i+1:])
+
+#to_graph(thrones_url)
+#%% Travail sur le graphe de GOT
+
+
+thrones = parse_graph("data/thrones.csv")
+
+assert number_vertices(thrones) == 107
+
+
+# ce personnage semble assez central
+
+assert len(reachables(thrones, 'Eddard')) == 88
+
+# pas mal non plus
+
+assert len(reachables(thrones, 'Bran')) == 42
+
+# plus secondaire déjà
+
+assert len(reachables(thrones, 'Davos')) == 3
+
+# pas trop populaire non plus
+
+assert len(reachables(thrones, 'Shireen')) == 4
+
+# des plus courts chemins
+d, path = shortest_path(thrones, 'Eddard', 'Doran')
+assert d == 15 and len(path) == 4 and 'Catelyn' in path
+
+d, path = shortest_path(thrones, 'Eddard', 'Margaery')
+assert d == 17 and set(path) == {'Eddard', 'Sansa', 'Renly', 'Margaery'}
+
+(d, path) = shortest_path(thrones, 'Daenerys', 'Karl')
+
+assert d == 38 and path == ('Daenerys', 'Viserys', 'Tyrion', 'Janos', 'Mance', 'Craster', 'Karl')
+
+assert shortest_path(thrones, 'Margaery', 'Eddard') is None
+
+
+
+
+
