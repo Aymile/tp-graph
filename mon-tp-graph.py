@@ -107,8 +107,7 @@ def reachables(graph, s):
                 queue.append(i)
     return visite
 
-# à vous d'écrire une fonction
-# comme ceci
+#%% Exercice 4: Algorithme de Dijkstra
 
 def shortest_distance(graph, v1, v2):
     """
@@ -122,40 +121,8 @@ def shortest_distance(graph, v1, v2):
     Returns:
       int: the length of the shortest path, or None 
     """
-    visite={i:None for i in graph}
-    a_visiter={i for i in graph}
-    queue={i:float(inf) for i in graph}    
-    while a_visiter!={}:
-        poidsMin=min(list(queue.keys()))
-        visite[queue[poidsMin][-1]]=poidsMin
-        check[queue[poidsMin][-1]]=1
-        current=queue[poidsMin][-1]
-        queue[poidsMin].pop()
-        if len(queue[poidsMin])==0:
-            del queue[poidsMin]
-        sommets=graph[current].keys()
-        for i in sommets:
-            if visite[i]==None:
-                poids=visite[current]+graph[current][i]
-                if not poids in queue:
-                    queue[poids]=[]
-                queue[poids].append(i)
-                 
-    return visite
-
-
-def shortest_distance(graph, v1, v2):
-    """
-    this function computes the length of the shortest path
-    in graph between v1 and v2
-    
-    Parameters:
-      graph: a graph described as a dictionary of dictionaries
-      v1: the source vertex
-      v2: the destination vertex
-    Returns:
-      int: the length of the shortest path, or None 
-    """
+    #ON commence par code une petite fonction qui permet de trouver dans un dicitonnaire
+    #La plus petite valeur et la clé donnant cette valeur
     def key_min(graphe):
         ifxmin=None
         MIN=float("inf")
@@ -165,16 +132,19 @@ def shortest_distance(graph, v1, v2):
                 ifxmin=i
         return ifxmin,MIN
     visite={i:None for i in graph}
-    queue={i:float("inf") for i in graph}    
-    queue[v1]=0
-    while queue!={} and set(queue.values())!={float("inf")}:
-        current,poidsMin=key_min(queue)
-        visite[current]=poidsMin
-        del queue[current]
+    queue={v1:0}# C'est l'équivalent d'une queue (même si on cherche toujours le min, c'est
+    #plus comme une file d'attente   
+    #On initialise la file d'attente pour traiter le premeir sommet
+    while queue!={}:
+        current,poidsMin=key_min(queue) #On traite le sommet current
+        visite[current]=poidsMin #On lui assigne de façon définitive son poids
+        del queue[current] #On l'a traité, donc on peut supprimer de la file d'attente
         for i in graph[current].keys():
             if visite[i]==None:
                 poids=visite[current]+graph[current][i]
-                if poids<=queue[i]:
+                #Si le poids est plus petit, on a trouvé un chemin plus court que celui précédent
+                #donc on le remplace par le nouveau poids 
+                if not i in queue or poids<=queue[i]: # Python est génial donc on peut vérifier que la première (vérifier la deuxième ferait une erreur)
                     queue[i]=poids
     return visite[v2]
 
