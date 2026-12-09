@@ -1,3 +1,4 @@
+#%%
 # par exemple
 graph_as_list = [
   ['a', 14, 'c'],
@@ -52,7 +53,7 @@ def parse_graph(graph):
     dico={}
     with open(graph) as g:
         for l in g.readlines():
-            dataLine=l.split(",")
+            dataLine=l.replace(" ","").split(",")
             if not dataLine[0] in dico:
                 dico[dataLine[0]]={}
             if not dataLine[1] in dico:
@@ -152,5 +153,23 @@ assert shortest_distance(G, 'a', 'f') == 23
 assert shortest_distance(G, 'a', 'e') == 20
 assert shortest_distance(G, 'c', 'b') is None
 
+G2 = parse_graph('data/graph-2.csv')
+assert shortest_distance(G2, 'v1', 'v6')==5
+
+GD2 = parse_graph("data/dense-2.csv")
+assert shortest_distance(GD2, "1x1", "2x2") == 4
+#Le test était impossible parce que c'était écrit "2x2" alors qu'il
+#y a un espace dans le vrai
+
+GD3 = parse_graph("data/dense-3.csv")
+assert shortest_distance(GD3, "1x1", "3x3") == 6
 
 
+
+
+
+
+
+
+
+# %%
