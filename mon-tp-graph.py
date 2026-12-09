@@ -135,7 +135,7 @@ def shortest_distance(graph, v1, v2):
     queue={v1:0}# C'est l'équivalent d'une queue (même si on cherche toujours le min, c'est
     #plus comme une file d'attente   
     #On initialise la file d'attente pour traiter le premeir sommet
-    while queue!={}:
+    while queue!={} and visite[v2]==None:
         current,poidsMin=key_min(queue) #On traite le sommet current
         visite[current]=poidsMin #On lui assigne de façon définitive son poids
         del queue[current] #On l'a traité, donc on peut supprimer de la file d'attente
