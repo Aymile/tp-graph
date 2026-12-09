@@ -164,12 +164,50 @@ assert shortest_distance(GD2, "1x1", "2x2") == 4
 GD3 = parse_graph("data/dense-3.csv")
 assert shortest_distance(GD3, "1x1", "3x3") == 6
 
+GD4 = parse_graph("data/dense-4.csv")
+assert shortest_distance(GD4, "1x1", "4x4") == 8
 
 
 
 
 
 
+
+
+
+# %% Exercice 5: Shortest path
+
+
+
+
+def shortest_path(graph, v1, v2):
+    """
+    same as shortest_distance but returns a tuple
+    (distance, path)
+    path being a list of vertices
+    """
+    def key_min(graphe):
+        ifxmin=None
+        MIN=(float("inf"),None)
+        for i in graphe:
+            if MIN[0]>graphe[i][0]:
+                MIN=graphe[i]
+                ifxmin=i
+        return ifxmin,MIN
+    visite={i:(None,()) for i in graph}
+    queue={v1:(0,())}
+    while queue!={} and visite[v2]==(None,()):
+        current,poidsMin_et_ancetres=key_min(queue)
+        visite[current]=poidsMin_et_ancetres
+        del queue[current]
+        for i in graph[current].keys():
+            if visite[i][0]==None:
+                poids=visite[current][0]+graph[current][i]
+                if not i in queue or poids<=queue[i][0]: # Python est génial donc on peut vérifier que la première (vérifier la deuxième ferait une erreur)
+                    queue[i]=(poids,visite[current][1]+(current,))
+    return visite[v2]
+
+print(shortest_path(G, 'a', 'a'))
 
 
 # %%
